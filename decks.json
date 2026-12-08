@@ -1,0 +1,148 @@
+
+{
+  "decks": [
+    {
+      "name": "International Football",
+      "description": "FIFA World Cup and international teams",
+      "questions": [
+        {
+          "id": "IF01",
+          "text": "Which country won the 2022 FIFA World Cup?",
+          "answer": "Argentina",
+          "choices": ["France", "Brazil", "Argentina", "Germany"]
+        },
+        {
+          "id": "IF02",
+          "text": "Which country has won the most men's FIFA World Cups?",
+          "answer": "Brazil",
+          "choices": ["Germany", "Brazil", "Italy", "Argentina"]
+        },
+        {
+          "id": "IF03",
+          "text": "How many players from one team are on the field in a standard football match?",
+          "answer": "11",
+          "choices": ["9", "10", "11", "12"]
+        },
+        {
+          "id": "IF04",
+          "text": "Which country hosted the 2022 FIFA World Cup?",
+          "answer": "Qatar",
+          "choices": ["Russia", "Qatar", "USA", "Japan"]
+        },
+        {
+          "id": "IF05",
+          "text": "What is the duration of a standard football match?",
+          "answer": "90 minutes",
+          "choices": ["60 minutes", "80 minutes", "90 minutes", "120 minutes"]
+        }
+      ]
+    },
+    {
+      "name": "Football Legends",
+      "description": "Famous football players and their achievements",
+      "questions": [
+        {
+          "id": "FL01",
+          "text": "Which country does Lionel Messi represent?",
+          "answer": "Argentina",
+          "choices": ["Spain", "Brazil", "Argentina", "Portugal"]
+        },
+        {
+          "id": "FL02",
+          "text": "Cristiano Ronaldo represents which country?",
+          "answer": "Portugal",
+          "choices": ["Portugal", "France", "Italy", "Argentina"]
+        },
+        {
+          "id": "FL03",
+          "text": "Who is famously known as O Rei (The King) of football?",
+          "answer": "Pele",
+          "choices": ["Maradona", "Pele", "Zidane", "Ronaldo"]
+        },
+        {
+          "id": "FL04",
+          "text": "Which player is popularly known as CR7?",
+          "answer": "Cristiano Ronaldo",
+          "choices": ["Lionel Messi", "Neymar", "Cristiano Ronaldo", "Kylian Mbappe"]
+        },
+        {
+          "id": "FL05",
+          "text": "Which country was Diego Maradona from?",
+          "answer": "Argentina",
+          "choices": ["Brazil", "Argentina", "Uruguay", "Spain"]
+        }
+      ]
+    },
+    {
+      "name": "Club Football",
+      "description": "Popular football clubs and competitions",
+      "questions": [
+        {
+          "id": "CF01",
+          "text": "Which country is Real Madrid based in?",
+          "answer": "Spain",
+          "choices": ["England", "Germany", "Spain", "Italy"]
+        },
+        {
+          "id": "CF02",
+          "text": "Which club is known as the Red Devils?",
+          "answer": "Manchester United",
+          "choices": ["Liverpool", "Manchester United", "Chelsea", "Arsenal"]
+        },
+        {
+          "id": "CF03",
+          "text": "Which club plays its home matches at Camp Nou?",
+          "answer": "Barcelona",
+          "choices": ["Real Madrid", "Barcelona", "Bayern Munich", "PSG"]
+        },
+        {
+          "id": "CF04",
+          "text": "Which country is Bayern Munich based in?",
+          "answer": "Germany",
+          "choices": ["France", "Spain", "Germany", "Italy"]
+        },
+        {
+          "id": "CF05",
+          "text": "What does UEFA stand for?",
+          "answer": "Union of European Football Associations"
+        }
+      ]
+    },
+    {
+      "name": "Football Rules",
+      "description": "Football laws and basic terminology",
+      "questions": [
+        {
+          "id": "FR01",
+          "text": "What is awarded when a defender commits a foul inside their own penalty area that results in a direct free kick offence?",
+          "answer": "Penalty Kick",
+          "choices": ["Corner Kick", "Throw-in", "Penalty Kick", "Goal Kick"]
+        },
+        {
+          "id": "FR02",
+          "text": "What is it called when a player scores three goals in one match?",
+          "answer": "Hat-trick",
+          "choices": ["Double", "Hat-trick", "Own Goal", "Brace"]
+        },
+        {
+          "id": "FR03",
+          "text": "Which card means a player is sent off?",
+          "answer": "Red Card",
+          "choices": ["Yellow Card", "Green Card", "Red Card", "Blue Card"]
+        },
+        {
+          "id": "FR04",
+          "text": "How many minutes are there in each half of a standard football match?",
+          "answer": "45",
+          "choices": ["30", "40", "45", "50"]
+        },
+        {
+          "id": "FR05",
+          "text": "What is awarded when the ball crosses the goal line after last touching a defending player, without a goal being scored?",
+          "answer": "Corner Kick",
+          "choices": ["Penalty", "Corner Kick", "Throw-in", "Free Kick"]
+        }
+      ]
+    }
+  ]
+}
