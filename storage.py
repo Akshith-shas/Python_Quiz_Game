@@ -81,7 +81,6 @@ def save_result(player_name, result):
 
     players = progress["players"]
 
-    # Create a new player if they don't exist
     if player_name not in players:
         players[player_name] = {
             "decks": {}
@@ -91,7 +90,6 @@ def save_result(player_name, result):
 
     deck_name = result["deck"]
 
-    # Create a new deck record if necessary
     if deck_name not in player["decks"]:
         player["decks"][deck_name] = {
             "attempts": [],
@@ -100,10 +98,8 @@ def save_result(player_name, result):
 
     deck_data = player["decks"][deck_name]
 
-    # Store this attempt
     deck_data["attempts"].append(result)
 
-    # Update the highest percentage
     deck_data["best_score"] = max(
         deck_data["best_score"],
         result["percentage"]
@@ -138,3 +134,48 @@ def get_last_mistakes(player_name, deck_name):
     last_attempt = deck_data["attempts"][-1]
 
     return last_attempt.get("wrong_questions", [])
+
+
+def save_deck(deck_name, description, questions):
+    """Save online questions as a permanent deck in decks.json."""
+
+    try:
+        with open(DECKS_FILE, "r", encoding="utf-8") as file:
+            data = json.load(file)
+
+        # Check whether this deck name already exists
+        for deck in data["decks"]:
+            if deck["name"].casefold() == deck_name.casefold():
+                print("A deck with this name already exists!")
+                return False
+
+        # Convert Question objects into dictionaries
+        question_data = []
+
+        for question in questions:
+            question_data.append({
+                "id": question.id,
+                "text": question.text,
+                "answer": question.answer,
+                "choices": question.choices
+            })
+
+        # Create the new deck
+        new_deck = {
+            "name": deck_name,
+            "description": description,
+            "questions": question_data
+        }
+
+        data["decks"].append(new_deck)
+
+        # Save everything back into decks.json
+        with open(DECKS_FILE, "w", encoding="utf-8") as file:
+            json.dump(data, file, indent=4, ensure_ascii=False)
+
+        print(f"\nDeck '{deck_name}' saved successfully!")
+        return True
+
+    except (FileNotFoundError, json.JSONDecodeError, KeyError, TypeError) as error:
+        print(f"Error saving deck: {error}")
+        return False
