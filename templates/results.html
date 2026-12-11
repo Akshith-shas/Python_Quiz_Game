@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Results - QuizCraft</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>🏆 Quiz Completed!</h1>
+        <p>Here are your results.</p>
+    </header>
+
+    <main>
+        <section class="quiz-card">
+
+            <h2>{{ result.deck }}</h2>
+
+            <h3>Score: {{ result.score }} / {{ result.total }}</h3>
+
+            <p>Percentage: {{ result.percentage }}%</p>
+
+            {% if wrong_answers %}
+
+                <h2>Review Your Mistakes</h2>
+
+                {% for item in wrong_answers %}
+                    <div>
+                        <p><strong>Question:</strong> {{ item.text }}</p>
+                        <p><strong>Correct answer:</strong> {{ item.answer }}</p>
+                    </div>
+                    <hr>
+                {% endfor %}
+
+            {% else %}
+
+                <h2>Perfect score! Excellent work! 🎉</h2>
+
+            {% endif %}
+
+            <a href="{{ url_for('home') }}">Back to Home</a>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>QuizCraft | Learn, Play and Improve!</p>
+    </footer>
+
+</body>
+</html>

@@ -4,11 +4,13 @@
 
 QuizCraft is a Python-based interactive quiz application developed as part of my Python Internship at SkillMe.
 
-Starting with a basic Football Quiz Game in Week 1, I progressively upgraded the application using Object-Oriented Programming, multiple quiz categories, JSON-based progress tracking and online API integration.
+Starting with a basic Football Quiz Game in Week 1, I progressively upgraded the application using Object-Oriented Programming, multiple quiz categories, JSON-based progress tracking, online API integration, and a Flask web interface.
 
-In Week 3, I integrated the **Open Trivia Database (OpenTDB) API**, allowing players to fetch questions from different topics, select difficulty levels and save online questions as permanent quiz decks for offline practice.
+In Week 3, I integrated the **Open Trivia Database (OpenTDB) API**, allowing players to fetch questions from different topics, select difficulty levels, and save online questions as permanent quiz decks for offline practice.
 
-Players can enjoy quizzes both online and offline while tracking their performance.
+In Week 4, I developed a browser-based interface using **Flask** and added automated tests using **pytest**.
+
+Players can enjoy quizzes through the command-line application and the Flask web interface while tracking their performance.
 
 ## Features
 
@@ -34,6 +36,24 @@ Players can enjoy quizzes both online and offline while tracking their performan
 - Play saved online quizzes without an internet connection.
 - Handle network errors and API failures gracefully.
 
+### Flask Web Application
+- Browser-based quiz interface.
+- Display available quiz categories.
+- Enter a player name before starting.
+- Answer questions one at a time.
+- View final scores and percentages.
+- Review incorrectly answered questions and correct answers.
+- Save quiz results to JSON progress storage.
+- View player statistics, attempts and best scores.
+- Responsive CSS styling for mobile screens.
+
+### Automated Testing
+- Answer checking with extra spaces and different letter cases.
+- Multiple-choice answer validation.
+- Quiz deck loading from sample JSON data.
+- API question conversion using mocked sample data.
+- Four automated tests using pytest, without making real API requests.
+
 ## Football Categories
 
 1. International Football
@@ -47,29 +67,46 @@ Players can also create additional quiz decks using downloaded online questions.
 
 - Python 3
 - Object-Oriented Programming (OOP)
+- Flask
+- HTML and CSS
 - JSON
 - Requests library
 - Open Trivia Database API
 - REST API integration
+- pytest
+- Mocking for API testing
 - HTML entity decoding
 - Random module
-- datetime module
-- File Handling
-- Exception Handling
+- File handling
+- Exception handling
 
 ## Project Structure
 
 ```text
 Python_Quiz_Game/
 │
-├── questions.txt
-├── quiz.py
+├── app.py
 ├── main.py
 ├── models.py
 ├── storage.py
 ├── api.py
 ├── decks.json
+├── questions.txt
+├── quiz.py
 ├── progress.json
+│
+├── templates/
+│   ├── home.html
+│   ├── start_quiz.html
+│   ├── quiz.html
+│   └── results.html
+│
+├── static/
+│   └── style.css
+│
+├── tests/
+│   └── test_quizcraft.py
+│
 ├── README.md
 └── .gitignore
 ```
@@ -90,13 +127,26 @@ git clone https://github.com/Akshith-shas/Python_Quiz_Game.git
 
 Open the project folder in VS Code.
 
-### 4. Install Required Dependency
+### 4. Create and Activate a Virtual Environment
 
-```bash
-python -m pip install requests
+For Windows PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
 
-### 5. Run the Application
+### 5. Install Required Dependencies
+
+```bash
+python -m pip install flask requests pytest
+```
+
+## Running the Application
+
+### Command-Line Version
+
+Run:
 
 ```bash
 python main.py
@@ -104,7 +154,23 @@ python main.py
 
 Enter your name and choose an option from the main menu.
 
-## Main Menu
+### Flask Web Version
+
+Run:
+
+```bash
+python app.py
+```
+
+Open the following URL in your browser:
+
+```text
+http://127.0.0.1:5000
+```
+
+Choose a quiz category, enter your player name and start playing.
+
+## Main Menu – Command-Line Version
 
 1. Play Quiz
 2. View My Statistics
@@ -139,11 +205,46 @@ Saved questions are stored in `decks.json` and become available in the local qui
 
 This allows players to practise previously downloaded questions without an internet connection.
 
+## Flask Web Interface
+
+The Flask application provides a browser-based way to play the available local quiz decks.
+
+Players can:
+1. Select a quiz category.
+2. Enter their name.
+3. Answer questions one at a time.
+4. Submit answers and complete the quiz.
+5. View their final score and percentage.
+6. Review mistakes and correct answers.
+7. Check player statistics.
+
+The web interface uses Flask sessions to maintain quiz progress while the player answers questions.
+
+The browser-based Online Quiz section is currently planned for a future update.
+
 ## Progress Storage
 
 Player scores, quiz attempts and best scores are stored in `progress.json`.
 
 Each player has separate statistics, which remain available after closing and reopening the application.
+
+## Automated Testing
+
+The project uses pytest to verify important functionality.
+
+Run the tests using:
+
+```bash
+python -m pytest -v
+```
+
+Current test coverage includes:
+- Answer checking.
+- Multiple-choice answer checking.
+- Loading quiz decks from JSON.
+- Converting sample API JSON responses into quiz questions.
+
+The API test uses mocked sample data, so it does not depend on a live internet connection.
 
 ## Learning Outcomes
 
@@ -160,11 +261,21 @@ Through this project, I learned:
 - Exception and network error handling.
 - Saving and loading dynamic quiz data.
 - Building applications with online and offline functionality.
+- Developing web applications using Flask.
+- Creating HTML templates and CSS styling.
+- Managing application sessions.
+- Writing automated tests using pytest.
+- Mocking API responses during testing.
 
 ## Internship
 
 Developed as part of the SkillMe Remote Python Internship.
 
-- Week 1: Basic Python Football Quiz Game.
-- Week 2: QuizCraft – OOP, multiple categories and progress tracking.
-- Week 3: Online API Integration and Offline Quiz Support.
+- **Week 1:** Basic Python Football Quiz Game.
+- **Week 2:** QuizCraft – OOP, multiple categories and progress tracking.
+- **Week 3:** Online API Integration and Offline Quiz Support.
+- **Week 4:** Flask Web Interface and Automated Testing.
+
+## GitHub Repository
+
+https://github.com/Akshith-shas/Python_Quiz_Game

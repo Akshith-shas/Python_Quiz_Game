@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QuizCraft - Football Quiz Trainer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>⚽ QuizCraft</h1>
+        <p>Welcome to your Football Quiz Trainer!</p>
+        <p>Learn, Play and Improve!</p>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>Choose Your Quiz</h2>
+            <p>Select a category and test your knowledge!</p>
+
+            <div class="quiz-container">
+
+                {% for deck in decks %}
+
+                    <div class="quiz-card">
+
+                        <h3>{{ deck.name }}</h3>
+
+                        <p>{{ deck.description }}</p>
+
+                        <p>
+                            <strong>Questions:</strong>
+                            {{ deck.questions_count }}
+                        </p>
+
+                        <a href="{{ url_for('start_quiz', deck_name=deck.name) }}">
+                            Start Quiz
+                        </a>
+
+                    </div>
+
+                {% else %}
+
+                    <p>No quiz decks available yet.</p>
+
+                {% endfor %}
+
+            </div>
+        </section>
+
+        <section class="online-section">
+            <h2>Online Quiz</h2>
+
+            <p>Challenge yourself with questions from the internet!</p>
+
+            <p>Explore new topics and test your knowledge.</p>
+
+            <a href="#">
+                Coming Soon
+            </a>
+        </section>
+
+        <section class="quiz-card">
+            <h2>📊 Player Statistics</h2>
+
+            <p>Track your quiz attempts and best scores.</p>
+
+            <a href="{{ url_for('stats') }}">
+                View Statistics
+            </a>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>QuizCraft | Built with Python and Flask</p>
+        <p>Learn • Play • Improve</p>
+    </footer>
+
+</body>
+</html>

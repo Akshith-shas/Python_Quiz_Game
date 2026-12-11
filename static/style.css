@@ -1,0 +1,130 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fb;
+    color: #222;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+header {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 36px;
+    margin-bottom: 8px;
+}
+
+main {
+    max-width: 1000px;
+    margin: auto;
+}
+
+section {
+    margin-bottom: 35px;
+}
+
+section h2 {
+    color: #172554;
+    margin-bottom: 12px;
+}
+
+.quiz-card {
+    background: white;
+    padding: 22px;
+    margin: 15px 0;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.quiz-card h3 {
+    color: #1d4ed8;
+    margin-bottom: 8px;
+}
+
+.quiz-card a,
+section > a {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 7px;
+    margin-top: 10px;
+}
+
+.quiz-card a:hover,
+section > a:hover {
+    background: #1e40af;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    .quiz-card {
+        padding: 16px;
+    }
+}
+input {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    padding: 12px;
+    margin: 12px 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 16px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #1e40af;
+}
+.answer-option {
+    display: block;
+    background: #f8fafc;
+    padding: 14px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    cursor: pointer;
+}
+
+.answer-option input {
+    display: inline-block;
+    width: auto;
+    margin-right: 10px;
+}

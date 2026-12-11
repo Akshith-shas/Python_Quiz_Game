@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start Quiz - QuizCraft</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>⚽ QuizCraft</h1>
+        <p>Ready to test your knowledge?</p>
+    </header>
+
+    <main>
+        <section class="quiz-card">
+            <h2>{{ deck_name }}</h2>
+
+            <form method="POST">
+                <label for="player_name">Enter your name:</label>
+
+                <input
+                    type="text"
+                    id="player_name"
+                    name="player_name"
+                    placeholder="Your name"
+                    required
+                >
+
+                <button type="submit">Start Quiz</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>QuizCraft | Learn, Play and Improve!</p>
+    </footer>
+
+</body>
+</html>

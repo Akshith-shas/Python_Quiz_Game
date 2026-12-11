@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ deck_name }} - QuizCraft</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>⚽ QuizCraft</h1>
+        <p>{{ deck_name }}</p>
+    </header>
+
+    <main>
+        <section class="quiz-card">
+
+            <p>Question {{ question_number }} of {{ total }}</p>
+
+            <h2>{{ question.text }}</h2>
+
+            <form method="POST">
+
+                {% if question.choices %}
+
+                    {% for choice in question.choices %}
+                        <label class="answer-option">
+                            <input
+                                type="radio"
+                                name="answer"
+                                value="{{ 'ABCD'[loop.index0] }}"
+                                required
+                            >
+                            {{ 'ABCD'[loop.index0] }}) {{ choice }}
+                        </label>
+                    {% endfor %}
+
+                {% else %}
+
+                    <input
+                        type="text"
+                        name="answer"
+                        placeholder="Enter your answer"
+                        required
+                    >
+
+                {% endif %}
+
+                <button type="submit">Submit Answer</button>
+
+            </form>
+
+        </section>
+    </main>
+
+</body>
+</html>
